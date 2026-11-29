@@ -69,114 +69,99 @@
         </div>
 
         <figure class="hero-map">
-          <svg class="topology" viewBox="0 0 560 500" role="group" aria-labelledby="mapa-titulo mapa-desc">
-            <title id="mapa-titulo">Mapa de mis áreas de trabajo</title>
-            <desc id="mapa-desc">Juan Pablo al centro, conectado con servidores, bases de datos, desarrollo web y control de versiones. Cada nodo lleva a una sección de la página.</desc>
-            <defs>
-              <linearGradient id="grad-centro" x1="0" y1="0" x2="1" y2="1">
-                <stop offset="0" stop-color="#29d6ff"/><stop offset="1" stop-color="#ff3ea5"/>
-              </linearGradient>
-              <linearGradient id="grad-anillo" x1="0" y1="0" x2="1" y2="1">
-                <stop offset="0" stop-color="#29d6ff" stop-opacity=".9"/><stop offset="1" stop-color="#ff3ea5" stop-opacity=".9"/>
-              </linearGradient>
-              <radialGradient id="grad-nodo" cx="50%" cy="35%" r="75%">
-                <stop offset="0" stop-color="#14264f"/><stop offset="1" stop-color="#080e22"/>
-              </radialGradient>
-              <radialGradient id="grad-halo" cx="50%" cy="50%" r="50%">
-                <stop offset="0" stop-color="#29d6ff" stop-opacity=".22"/><stop offset="1" stop-color="#29d6ff" stop-opacity="0"/>
-              </radialGradient>
-              <filter id="brillo" x="-50%" y="-50%" width="200%" height="200%">
-                <feGaussianBlur stdDeviation="3.2" result="b"/>
-                <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
-              </filter>
-            </defs>
+          <div class="eco" role="group" aria-labelledby="eco-titulo" aria-describedby="eco-desc">
+            <p class="visually-hidden" id="eco-titulo">Mapa de mis áreas de trabajo</p>
+            <p class="visually-hidden" id="eco-desc">Juan Pablo al centro, conectado con cuatro áreas: servidores, datos, desarrollo web y trabajo en equipo con control de versiones. Cada área lleva a una sección de la página.</p>
 
-            <!-- Anillos de órbita -->
-            <g class="rings" aria-hidden="true" fill="none">
-              <circle cx="280" cy="250" r="230" class="ring-faint" stroke-dasharray="2 8"/>
-              <circle cx="280" cy="250" r="95" class="ring-solid"/>
-              <circle cx="280" cy="250" r="190" class="ring-solid"/>
-              <g class="orbit orbit-a">
-                <circle cx="280" cy="250" r="150" class="ring-dash" stroke-dasharray="3 9"/>
-                <circle cx="430" cy="250" r="4" fill="#29d6ff" filter="url(#brillo)"/>
-                <circle cx="130" cy="250" r="3" fill="#ff3ea5" filter="url(#brillo)"/>
-                <circle cx="280" cy="100" r="3" fill="#e6c84f"/>
+            <span class="eco-corner tl" aria-hidden="true"></span>
+            <span class="eco-corner tr" aria-hidden="true"></span>
+            <span class="eco-corner bl" aria-hidden="true"></span>
+            <span class="eco-corner br" aria-hidden="true"></span>
+
+            <svg class="eco-lines" viewBox="0 0 600 600" aria-hidden="true" focusable="false">
+              <defs>
+                <linearGradient id="lg-s" gradientUnits="userSpaceOnUse" x1="262" y1="247" x2="140" y2="120"><stop offset="0" stop-color="#29d6ff"/><stop offset="1" stop-color="#5b8dff"/></linearGradient>
+                <linearGradient id="lg-d" gradientUnits="userSpaceOnUse" x1="338" y1="247" x2="460" y2="120"><stop offset="0" stop-color="#ff3ea5"/><stop offset="1" stop-color="#8b5cf6"/></linearGradient>
+                <linearGradient id="lg-e" gradientUnits="userSpaceOnUse" x1="262" y1="323" x2="140" y2="450"><stop offset="0" stop-color="#ffd166"/><stop offset="1" stop-color="#ff8a3d"/></linearGradient>
+                <linearGradient id="lg-w" gradientUnits="userSpaceOnUse" x1="338" y1="323" x2="460" y2="450"><stop offset="0" stop-color="#3dd6a0"/><stop offset="1" stop-color="#29d6ff"/></linearGradient>
+                <filter id="eco-glow" x="-30%" y="-30%" width="160%" height="160%">
+                  <feGaussianBlur stdDeviation="2.6" result="b"/>
+                  <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+                </filter>
+              </defs>
+
+              <g class="rings" fill="none">
+                <circle cx="300" cy="285" r="105" class="ring-solid"/>
+                <circle cx="300" cy="285" r="270" class="ring-dot"/>
+                <g class="orbit orbit-a">
+                  <circle cx="300" cy="285" r="170" class="ring-dash"/>
+                  <circle cx="470" cy="285" r="4" fill="#29d6ff" filter="url(#eco-glow)"/>
+                  <circle cx="130" cy="285" r="3" fill="#ff3ea5"/>
+                  <circle cx="300" cy="115" r="3" fill="#ffd166"/>
+                </g>
+                <g class="orbit orbit-b">
+                  <circle cx="300" cy="285" r="225" class="ring-solid"/>
+                  <circle cx="300" cy="60" r="3.5" fill="#3dd6a0" filter="url(#eco-glow)"/>
+                  <circle cx="300" cy="510" r="3" fill="#29d6ff"/>
+                </g>
+                <path class="tick" d="M300 8v14M300 548v14M23 285h14M563 285h14"/>
               </g>
-              <g class="orbit orbit-b">
-                <circle cx="280" cy="250" r="215" class="ring-dash" stroke-dasharray="1 14"/>
-                <circle cx="280" cy="35" r="3.5" fill="#3dd6a0" filter="url(#brillo)"/>
-                <circle cx="280" cy="465" r="3" fill="#29d6ff"/>
+
+              <g class="links" fill="none" stroke-linecap="round">
+                <path pathLength="1" class="link lk-s" d="M262 247C222 247 196 120 140 120" stroke="url(#lg-s)" filter="url(#eco-glow)"/>
+                <path pathLength="1" class="link lk-d" d="M338 247C378 247 404 120 460 120" stroke="url(#lg-d)" filter="url(#eco-glow)"/>
+                <path pathLength="1" class="link lk-e" d="M262 323C222 323 196 450 140 450" stroke="url(#lg-e)" filter="url(#eco-glow)"/>
+                <path pathLength="1" class="link lk-w" d="M338 323C378 323 404 450 460 450" stroke="url(#lg-w)" filter="url(#eco-glow)"/>
               </g>
-            </g>
+              <g class="flows" fill="none" stroke-linecap="round">
+                <path class="flow f-out" d="M262 247C222 247 196 120 140 120"/>
+                <path class="flow f-in" d="M338 247C378 247 404 120 460 120"/>
+                <path class="flow f-in" d="M262 323C222 323 196 450 140 450"/>
+                <path class="flow f-out" d="M338 323C378 323 404 450 460 450"/>
+              </g>
+            </svg>
 
-            <!-- Conexiones -->
-            <g class="links" aria-hidden="true" fill="none" stroke-linecap="round">
-              <path pathLength="1" class="l1" d="M280 250 Q215 150 120 115" stroke="#29d6ff" stroke-width="2.5" filter="url(#brillo)"/>
-              <path pathLength="1" class="l2" d="M280 250 Q370 140 440 105" stroke="#ff3ea5" stroke-width="2.5" filter="url(#brillo)"/>
-              <path pathLength="1" class="l3" d="M280 250 Q380 360 445 395" stroke="#3dd6a0" stroke-width="2.5" filter="url(#brillo)"/>
-              <path pathLength="1" class="l4" d="M280 250 Q200 370 115 395" stroke="#e6c84f" stroke-width="2.5" filter="url(#brillo)"/>
-            </g>
+            <div class="eco-hub" aria-hidden="true">
+              <span class="hub-ring hub-ring-2"></span>
+              <span class="hub-ring"></span>
+              <span class="hub-core">JP</span>
+            </div>
 
-            <!-- Paquetes de datos que viajan por las conexiones -->
-            <g class="packets" aria-hidden="true">
-              <circle class="packet p1" r="4.5" fill="#29d6ff" style="offset-path: path('M280 250 Q215 150 120 115')"/>
-              <circle class="packet p2" r="4.5" fill="#ff3ea5" style="offset-path: path('M440 105 Q370 140 280 250')"/>
-              <circle class="packet p3" r="4.5" fill="#3dd6a0" style="offset-path: path('M280 250 Q380 360 445 395')"/>
-              <circle class="packet p4" r="4.5" fill="#e6c84f" style="offset-path: path('M115 395 Q200 370 280 250')"/>
-            </g>
-
-            <!-- Etiquetas de herramientas -->
-            <g class="chips" aria-hidden="true">
-              <g><rect x="188" y="42" width="46" height="24" rx="12"/><text x="211" y="58" text-anchor="middle">IIS</text></g>
-              <g><rect x="22" y="205" width="42" height="24" rx="12"/><text x="43" y="221" text-anchor="middle">FTP</text></g>
-              <g><rect x="458" y="182" width="64" height="24" rx="12"/><text x="490" y="198" text-anchor="middle">MySQL</text></g>
-              <g><rect x="470" y="462" width="46" height="24" rx="12"/><text x="493" y="478" text-anchor="middle">PHP</text></g>
-              <g><rect x="38" y="464" width="70" height="24" rx="12"/><text x="73" y="480" text-anchor="middle">GitHub</text></g>
-            </g>
-
-            <!-- Nodos -->
-            <a href="#habilidades" class="node n1" aria-label="Servidores, Windows y Ubuntu. Ir a habilidades">
-              <circle cx="120" cy="115" r="82" fill="url(#grad-halo)"/>
-              <circle class="halo" cx="120" cy="115" r="68" stroke="#29d6ff"/>
-              <circle class="body" cx="120" cy="115" r="58" stroke="#29d6ff"/>
-              <image href="assets/icons/server.svg" x="107" y="73" width="26" height="26" alt=""/>
-              <text x="120" y="119" text-anchor="middle" class="t-main">Servidores</text>
-              <text x="120" y="137" text-anchor="middle" class="t-sub">Windows, Ubuntu</text>
-            </a>
-            <a href="#habilidades" class="node n2" aria-label="Datos, SQL Server y SSIS. Ir a habilidades">
-              <circle cx="440" cy="105" r="82" fill="url(#grad-halo)"/>
-              <circle class="halo" cx="440" cy="105" r="68" stroke="#ff3ea5"/>
-              <circle class="body" cx="440" cy="105" r="58" stroke="#ff3ea5"/>
-              <image href="assets/icons/sql.svg" x="427" y="63" width="26" height="26" alt=""/>
-              <text x="440" y="109" text-anchor="middle" class="t-main">Datos</text>
-              <text x="440" y="127" text-anchor="middle" class="t-sub">SQL Server, SSIS</text>
-            </a>
-            <a href="#proyectos" class="node n3" aria-label="Web, HTML, CSS y PHP. Ir a proyectos">
-              <circle cx="445" cy="395" r="82" fill="url(#grad-halo)"/>
-              <circle class="halo" cx="445" cy="395" r="68" stroke="#3dd6a0"/>
-              <circle class="body" cx="445" cy="395" r="58" stroke="#3dd6a0"/>
-              <image href="assets/icons/html5.svg" x="432" y="353" width="26" height="26" alt=""/>
-              <text x="445" y="399" text-anchor="middle" class="t-main">Web</text>
-              <text x="445" y="417" text-anchor="middle" class="t-sub">HTML, CSS, PHP</text>
-            </a>
-            <a href="#proyectos" class="node n4" aria-label="Equipo, Git y GitHub. Ir a proyectos">
-              <circle cx="115" cy="395" r="82" fill="url(#grad-halo)"/>
-              <circle class="halo" cx="115" cy="395" r="68" stroke="#e6c84f"/>
-              <circle class="body" cx="115" cy="395" r="58" stroke="#e6c84f"/>
-              <image href="assets/icons/git.svg" x="102" y="353" width="26" height="26" alt=""/>
-              <text x="115" y="399" text-anchor="middle" class="t-main">Equipo</text>
-              <text x="115" y="417" text-anchor="middle" class="t-sub">Git y GitHub</text>
-            </a>
-
-            <!-- Centro -->
-            <g class="node-center">
-              <circle cx="280" cy="250" r="78" fill="url(#grad-halo)"/>
-              <circle cx="280" cy="250" r="64" fill="none" stroke="url(#grad-anillo)" stroke-width="2" stroke-dasharray="4 7" class="hub-ring"/>
-              <circle cx="280" cy="250" r="52" fill="url(#grad-centro)" filter="url(#brillo)"/>
-              <text x="280" y="264" text-anchor="middle" class="t-center">JP</text>
-            </g>
-          </svg>
-          <figcaption class="visually-hidden">Mapa visual de mis áreas de trabajo.</figcaption>
+            <div class="eco-nodes">
+              <a class="eco-node eco-s" href="#habilidades" style="--x:17%;--y:20%">
+                <span class="eco-medal">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="7" rx="2"/><rect x="3" y="14" width="18" height="7" rx="2"/><path d="M7 6.5h.01M7 17.5h.01M11 6.5h6M11 17.5h6"/></svg>
+                </span>
+                <span class="eco-title">Servidores</span>
+                <span class="eco-sub">Windows, Ubuntu</span>
+                <span class="eco-chips"><span>IIS</span><span>FTP</span></span>
+              </a>
+              <a class="eco-node eco-d" href="#habilidades" style="--x:83%;--y:20%">
+                <span class="eco-medal">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><ellipse cx="12" cy="5.5" rx="8" ry="3"/><path d="M4 5.5v6c0 1.7 3.6 3 8 3s8-1.3 8-3v-6"/><path d="M4 11.5v6c0 1.7 3.6 3 8 3s8-1.3 8-3v-6"/></svg>
+                </span>
+                <span class="eco-title">Datos</span>
+                <span class="eco-sub">SQL Server, SSIS</span>
+                <span class="eco-chips"><span>MySQL</span></span>
+              </a>
+              <a class="eco-node eco-e" href="#proyectos" style="--x:17%;--y:75%">
+                <span class="eco-medal">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="6" y1="3" x2="6" y2="15"/><circle cx="18" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><path d="M18 9a9 9 0 0 1-9 9"/></svg>
+                </span>
+                <span class="eco-title">Equipo</span>
+                <span class="eco-sub">Git y GitHub</span>
+                <span class="eco-chips"><span>GitHub</span></span>
+              </a>
+              <a class="eco-node eco-w" href="#proyectos" style="--x:83%;--y:75%">
+                <span class="eco-medal">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18"/><path d="m10 13-2 2 2 2M14 13l2 2-2 2"/></svg>
+                </span>
+                <span class="eco-title">Web</span>
+                <span class="eco-sub">HTML, CSS, PHP</span>
+                <span class="eco-chips"><span>PHP</span></span>
+              </a>
+            </div>
+          </div>
         </figure>
       </div>
     </section>
